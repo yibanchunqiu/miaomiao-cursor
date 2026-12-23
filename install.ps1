@@ -31,6 +31,11 @@ foreach ($name in $map.Keys) {
     Set-ItemProperty -Path $key -Name $name -Value (Join-Path $dst $map[$name])
 }
 Set-ItemProperty -Path $key -Name '(default)' -Value '淼淼光标'
+$schemesKey = 'HKCU:\Control Panel\Cursors\Schemes'
+if (-not (Test-Path $schemesKey)) { New-Item -Path $schemesKey -Force | Out-Null }
+$order = @('Arrow','Help','AppStarting','Wait','Crosshair','IBeam','NWPen','No','SizeNS','SizeWE','SizeNWSE','SizeNESW','SizeAll','UpArrow','Hand')
+$schemeValue = ($order | ForEach-Object { Join-Path $dst $map[$_] }) -join ','
+Set-ItemProperty -Path $schemesKey -Name '淼淼光标' -Value $schemeValue
 Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
